@@ -1,0 +1,111 @@
+:root{
+  --bg:#0b0c10;
+  --card:#12141a;
+  --text:#eaeef7;
+  --muted:#9aa3b2;
+  --line:#232838;
+  --good:#4ad27a;
+  --bad:#ff5a6a;
+  --accent:#6aa8ff;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei";
+  background:var(--bg); color:var(--text);
+}
+.topbar{
+  padding:18px 20px; border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(106,168,255,0.10), rgba(0,0,0,0));
+}
+h1{margin:0 0 6px 0; font-size:18px}
+.sub{color:var(--muted); font-size:12px}
+
+.grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:14px;
+  padding:14px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+}
+.card h2{margin:0 0 12px 0; font-size:14px; color:#dbe5ff}
+.span2{grid-column: span 2}
+
+.row{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0}
+label{color:var(--muted); font-size:13px}
+select,input{
+  background:#0f1117; border:1px solid var(--line); color:var(--text);
+  border-radius:10px; padding:8px 10px; font-size:13px;
+}
+.inline{display:flex; gap:8px; align-items:center; color:var(--muted); font-size:12px}
+
+.controls{display:flex; gap:10px; margin-top:12px}
+button{
+  border:none; border-radius:12px; padding:10px 12px;
+  background:var(--accent); color:#09111f; font-weight:700; cursor:pointer;
+}
+button:disabled{opacity:0.4; cursor:not-allowed}
+.hint{margin-top:10px; color:var(--muted); font-size:12px; line-height:1.4}
+
+.live{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px}
+.liveItem{padding:12px; border-radius:12px; border:1px solid var(--line); background:#0f1117}
+.liveItem .label{color:var(--muted); font-size:12px}
+.liveItem .value{font-size:22px; margin-top:6px; font-weight:800}
+.liveMeta{margin-top:10px; color:var(--muted); font-size:12px}
+.dot{margin:0 8px}
+
+.kpis{display:grid; grid-template-columns: 1.2fr 1fr 1fr; gap:10px; margin-bottom:12px}
+.kpi{padding:12px; border-radius:12px; border:1px solid var(--line); background:#0f1117}
+.kpi.primary{border-color: rgba(106,168,255,0.5)}
+.kpiTitle{color:var(--muted); font-size:12px}
+.kpiValue{font-size:26px; font-weight:900; margin:6px 0}
+.kpiSub{color:var(--muted); font-size:12px}
+
+.tableWrap{overflow:auto; border:1px solid var(--line); border-radius:12px}
+table{width:100%; border-collapse:collapse; font-size:12px}
+th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap}
+th{position:sticky; top:0; background:#0e1118; color:#cfe0ff}
+.bad{color:var(--bad); font-weight:700}
+.good{color:var(--good); font-weight:700}
+.footerNote{margin-top:10px; color:var(--muted); font-size:12px}
+
+/* Input meter + scope */
+.meterBox{
+  margin-top:12px;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#0f1117;
+}
+.meterLabel{color:var(--muted); font-size:12px; margin-bottom:8px}
+.meter{
+  width:100%;
+  height:10px;
+  border-radius:999px;
+  background:#0b0c10;
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+.meterFill{
+  height:100%;
+  width:0%;
+  background:var(--accent);
+}
+.meterText{
+  margin-top:8px;
+  color:var(--muted);
+  font-size:12px;
+}
+.scope{
+  margin-top:10px;
+  width:100%;
+  height:160px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:#0b0c10;
+}

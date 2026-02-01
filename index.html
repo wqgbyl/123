@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>双簧管音准分析器 V0.1</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>双簧管音准分析器（网页版 V0.1）</h1>
+      <div class="sub">实时音高 + 事件记录 + 长/短/整体统计（Overall 为主分数）</div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>测试设置</h2>
+
+      <div class="row">
+        <label>输入类型</label>
+        <select id="inputProfile">
+          <option value="oboe" selected>双簧管（默认）</option>
+          <option value="voice">人声（测试）</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>A4 基准</label>
+        <select id="aRef">
+          <option value="440">440 Hz</option>
+          <option value="442" selected>442 Hz</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>律制</label>
+        <select id="temperament">
+          <option value="equal" selected>平均律</option>
+          <option value="justA">纯律（锚点 A，D 大调）</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>调性</label>
+        <select id="key">
+          <option value="D" selected>D 大调（V0.1 固定）</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>合格阈值</label>
+        <div class="inline">
+          <input id="centsTol" type="number" value="10" min="1" max="50" />
+          <span>cents（±）</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>长音阈值</label>
+        <div class="inline">
+          <input id="longMs" type="number" value="150" min="50" max="500" />
+          <span>ms（≥ 为长音）</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>短音权重</label>
+        <div class="inline">
+          <input id="wShort" type="number" value="0.4" min="0" max="1" step="0.05" />
+          <span>（Overall 加权）</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnStart">开始录制</button>
+        <button id="btnStop" disabled>结束并生成报告</button>
+      </div>
+
+      <div class="hint">
+        iPhone 上建议用 Safari 打开后“添加到主屏幕”，并保持屏幕常亮。<br/>
+        人声测试建议持续唱元音（如“啊——”）而不是说话。
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>实时监测</h2>
+      <div class="live">
+        <div class="liveItem">
+          <div class="label">音名</div>
+          <div class="value" id="liveNote">—</div>
+        </div>
+        <div class="liveItem">
+          <div class="label">频率</div>
+          <div class="value" id="liveHz">—</div>
+        </div>
+        <div class="liveItem">
+          <div class="label">偏差</div>
+          <div class="value" id="liveCents">—</div>
+        </div>
+      </div>
+
+      <div class="meterBox">
+        <div class="meterLabel">输入电平</div>
+        <div class="meter">
+          <div class="meterFill" id="meterFill"></div>
+        </div>
+        <div class="meterText" id="meterText">— dBFS</div>
+      </div>
+
+      <canvas id="scope" width="800" height="160" class="scope"></canvas>
+
+      <div class="liveMeta">
+        <span id="liveClass">未开始</span>
+        <span class="dot">•</span>
+        <span>已记录事件：<b id="countAll">0</b>（长 <b id="countLong">0</b> / 短 <b id="countShort">0</b>）</span>
+      </div>
+    </section>
+
+    <section class="card span2">
+      <h2>报告（结束后生成）</h2>
+
+      <div class="kpis">
+        <div class="kpi primary">
+          <div class="kpiTitle">Overall Accuracy（主分数）</div>
+          <div class="kpiValue" id="kpiOverall">—</div>
+          <div class="kpiSub" id="kpiOverallSub">w_long=1.0 · w_short=0.4</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiTitle">Long Accuracy（≥150ms）</div>
+          <div class="kpiValue" id="kpiLong">—</div>
+          <div class="kpiSub" id="kpiLongSub">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpiTitle">Short Accuracy（30–149ms）</div>
+          <div class="kpiValue" id="kpiShort">—</div>
+          <div class="kpiSub" id="kpiShortSub">—</div>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table id="eventsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>start–end(ms)</th>
+              <th>dur(ms)</th>
+              <th>音名</th>
+              <th>Hz</th>
+              <th>目标Hz</th>
+              <th>cents</th>
+              <th>合格</th>
+              <th>长/短</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="footerNote" id="reportMeta"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
